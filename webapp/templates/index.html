@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+
+{% block menu %}
+<li class="nav-item">
+    <a class="nav-link" href="{% url 'task_add' %}">Добавить задачу</a>
+</li>
+{% endblock %}
+{% block content %}
+<div class="mt-4">
+    <h1 class="mb-4 text-primary text-center">Мой список задач</h1>
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <table class="table table-hover align-middle">
+                <thead class="table-dark">
+                    <tr>
+                        <th scope="col" style="width: 10%">ID</th>
+                        <th scope="col" style="width: 45%">Описание задачи</th>
+                        <th scope="col" style="width: 15%">Статус</th>
+                        <th scope="col" style="width: 20%">Дата выполнения</th>
+                        <th scope="col" style="width: 10%">Действие</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for task in tasks %}
+                    <tr>
+                        <td>{{ task.id }}</td>
+                        <td>{{ task.description }}</td>
+                        <td>
+                            {% if task.status == 'new' %}
+                                <span class="badge bg-info text-dark">Новая</span>
+                            {% elif task.status == 'in_progress' %}
+                                <span class="badge bg-warning text-dark">В процессе</span>
+                            {% elif task.status == 'done' %}
+                                <span class="badge bg-success">Сделано</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if task.due_date %}
+                                {{ task.due_date|date:"Y-m-d" }}
+                            {% else %}
+                                <span class="text-muted">—</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <a href="{% url 'task_view' task.pk %}" class="btn btn-sm btn-outline-primary">Подробнее</a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="5" class="text-center text-muted">Задач пока нет.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

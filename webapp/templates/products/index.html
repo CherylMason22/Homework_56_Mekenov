@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block title %}Список товаров{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold mb-0">Все товары в наличии</h2>
+    <a href="{% url 'product_add' %}" class="btn btn-success btn-sm">Добавить товар</a>
+</div>
+
+<form method="get" action="{% url 'products_view' %}" class="row g-2 mb-4">
+    <div class="col-md-10">
+        {{ form.search }}
+    </div>
+    <div class="col-md-2">
+        <button type="submit" class="btn btn-primary w-100">Найти</button>
+    </div>
+</form>
+<div class="row row-cols-1 row-cols-md-3 g-4">
+    {% for product in products %}
+    <div class="col">
+        <div class="card h-100 shadow-sm">
+            <img src="{{ product.image }}" class="card-img-top product-img" alt="{{ product.name }}" style="height: 200px; object-fit: cover;">
+            <div class="card-body d-flex flex-column">
+                <h5 class="card-title fw-bold">{{ product.name }}</h5>
+                <p class="text-muted small mb-1">
+                    Категория: <a href="{% url 'category_products_view' product.category.slug %}" class="text-decoration-none fw-bold">{{ product.category.name }}</a>
+                </p>
+                <p class="text-secondary small mb-2">Остаток: <span class="badge bg-secondary">{{ product.remainder }}</span></p>
+                <h6 class="text-primary fw-bold mb-3">{{ product.price }} сом.</h6>
+                <div class="mt-auto">
+                    <a href="{% url 'product_view' product.pk %}" class="btn btn-dark btn-sm w-100">Подробнее</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <div class="col-12">
+        <div class="alert alert-warning text-center">Товаров нет или по вашему запросу ничего не найдено</div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block title %}Задача №{{ task.id }}{% endblock %}
+{% block content %}
+<div class="mt-4 row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow">
+            <div class="card-header bg-primary text-white">
+                <h3 class="card-title mb-0">Детали задачи №{{ task.id }}</h3>
+            </div>
+            <div class="card-body">
+                <p><strong>Описание:</strong> {{ task.description }}</p>
+                <p><strong>Статус:</strong> 
+                    {% if task.status == 'new' %}
+                        <span class="badge bg-info text-dark">Новая</span>
+                    {% elif task.status == 'in_progress' %}
+                        <span class="badge bg-warning text-dark">В процессе</span>
+                    {% elif task.status == 'done' %}
+                        <span class="badge bg-success">Сделано</span>
+                    {% endif %}
+                </p>
+                <p><strong>Дата выполнения:</strong> 
+                    {% if task.due_date %}
+                        {{ task.due_date|date:"Y-m-d" }}
+                    {% else %}
+                        <span class="text-muted">—</span>
+                    {% endif %}
+                </p>
+            </div>
+            <div class="card-footer bg-light">
+                <a href="{% url 'index' %}" class="btn btn-secondary">Назад к списку</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

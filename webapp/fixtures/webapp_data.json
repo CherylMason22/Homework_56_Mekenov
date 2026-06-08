@@ -1,0 +1,81 @@
+[
+{
+    "model": "webapp.category",
+    "pk": 1,
+    "fields": {
+        "name": "Книги",
+        "description": "Учебники, энциклопедии, сказки",
+        "slug": "books"
+    }
+},
+{
+    "model": "webapp.category",
+    "pk": 2,
+    "fields": {
+        "name": "Одежда",
+        "description": "мужская, женская одежда",
+        "slug": "clothes"
+    }
+},
+{
+    "model": "webapp.category",
+    "pk": 3,
+    "fields": {
+        "name": "Аксессуары",
+        "description": "различные аксессуары",
+        "slug": "cat-3"
+    }
+},
+{
+    "model": "webapp.product",
+    "pk": 1,
+    "fields": {
+        "name": "Кожаный жилет",
+        "description": "очень стильно",
+        "category": 2,
+        "created_at": "2026-06-01T09:43:11.856Z",
+        "price": "5000.00",
+        "remainder": 1,
+        "image": "https://i.etsystatic.com/57574292/r/il/25aeb4/7122854869/il_fullxfull.7122854869_5080.jpg"
+    }
+},
+{
+    "model": "webapp.product",
+    "pk": 3,
+    "fields": {
+        "name": "Книга \"Моби Дик\"",
+        "description": "морской роман",
+        "category": 1,
+        "created_at": "2026-06-01T09:45:14.308Z",
+        "price": "300.00",
+        "remainder": 15,
+        "image": "https://s4-goods.ozstatic.by/1000/497/178/10/10178497_0.jpg"
+    }
+},
+{
+    "model": "webapp.product",
+    "pk": 4,
+    "fields": {
+        "name": "Кроссовки",
+        "description": "удобные кроссовки",
+        "category": 2,
+        "created_at": "2026-06-08T07:15:52.000Z",
+        "price": "3000.00",
+        "remainder": 0,
+        "image": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600"
+    }
+},
+{
+    "model": "webapp.product",
+    "pk": 5,
+    "fields": {
+        "name": "Браслет",
+        "description": "кожаный браслет",
+        "category": 3,
+        "created_at": "2026-06-08T07:43:09.776Z",
+        "price": "400.00",
+        "remainder": 20,
+        "image": "https://tecart.ru/wp-content/uploads/2024/10/exlb716.jpg"
+    }
+}
+]

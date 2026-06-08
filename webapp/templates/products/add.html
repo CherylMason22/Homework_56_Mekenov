@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}Добавление товара{% endblock %}
+{% block content %}
+<div class="mb-3">
+    <a href="{% url 'products_view' %}" class="btn btn-secondary btn-sm">← На главную</a>
+</div>
+<div class="card p-4 shadow-sm mx-auto" style="max-width: 600px;">
+    <h3 class="fw-bold mb-4 text-center">Добавление товара</h3>
+    <form method="POST">
+        {% csrf_token %}
+        {% for field in form %}
+        <div class="mb-3">
+            <label class="form-label fw-semibold">{{ field.label }}</label>
+            {{ field }}
+            {% if field.errors %}
+                <div class="text-danger small mt-1">
+                    {{ field.errors }}
+                </div>
+            {% endif %}
+        </div>
+        {% endfor %}
+        <button type="submit" class="btn btn-success w-100 mt-2">Создать товар</button>
+    </form>
+</div>
+{% endblock %}
